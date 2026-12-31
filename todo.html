@@ -14,17 +14,23 @@
             font-family: Arial, sans-serif;
         }
 
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             min-height: 100vh;
             background: linear-gradient(135deg, #667eea, #764ba2);
-            padding: 30px 15px;
+            padding: clamp(12px, 4vw, 30px) clamp(10px, 3vw, 15px);
         }
 
         .container {
+            width: 100%;
             max-width: 650px;
             margin: auto;
             background: white;
-            padding: 30px;
+            padding: clamp(18px, 5vw, 30px);
             border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
@@ -33,6 +39,7 @@
             text-align: center;
             color: #333;
             margin-bottom: 10px;
+            font-size: clamp(24px, 7vw, 32px);
         }
 
         .subtitle {
@@ -79,7 +86,7 @@
             border: 1px solid #ddd;
             border-radius: 8px;
             outline: none;
-            font-size: 15px;
+            font-size: 16px;
         }
 
         .input-section input:focus {
@@ -93,6 +100,7 @@
             padding: 12px 18px;
             font-size: 14px;
             transition: 0.2s;
+            min-height: 44px;
         }
 
         .add-btn {
@@ -144,6 +152,7 @@
 
         .task-text {
             flex: 1;
+            min-width: 0;
             overflow-wrap: anywhere;
             color: #333;
         }
@@ -156,6 +165,7 @@
         .actions {
             display: flex;
             gap: 5px;
+            flex-shrink: 0;
         }
 
         .edit-btn {
@@ -177,8 +187,34 @@
         }
 
         .clear-section {
-            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 8px;
             margin-top: 15px;
+        }
+
+        .note {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #f3f4ff;
+            text-align: left;
+        }
+
+        .note h2 {
+            color: #333;
+            font-size: 16px;
+            margin: 0 0 4px;
+        }
+
+        .note p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 0;
         }
 
         .clear-btn {
@@ -186,17 +222,86 @@
             color: #e53935;
         }
 
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #eee;
+            color: #555;
+            font-size: 14px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .upload-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 20px;
+            padding: 14px;
+            border: 1px dashed #667eea;
+            border-radius: 10px;
+            background: #f8f8ff;
+        }
+
+        .upload-section label {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .upload-section input[type="file"] {
+            max-width: 100%;
+            font-size: 14px;
+        }
+
+        .upload-section input[type="file"]::file-selector-button {
+            min-height: 44px;
+            margin-right: 8px;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
         button:hover {
             opacity: 0.85;
         }
 
+        @media (max-width: 700px) {
+            .task-item {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .task-text {
+                flex: 1 1 calc(100% - 36px);
+                padding-top: 2px;
+            }
+
+            .actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .actions button {
+                flex: 1;
+            }
+        }
+
         @media (max-width: 480px) {
             body {
-                padding: 15px 10px;
+                padding: 10px;
             }
 
             .container {
-                padding: 20px 15px;
+                padding: 18px 14px;
+                border-radius: 12px;
             }
 
             .input-section {
@@ -207,12 +312,20 @@
                 width: 100%;
             }
 
-            .task-item {
-                flex-wrap: wrap;
+            .stats {
+                gap: 6px;
             }
 
-            .actions {
-                margin-left: auto;
+            .stat-box {
+                padding: 12px 3px;
+            }
+
+            .stat-box h2 {
+                font-size: 21px;
+            }
+
+            .stat-box p {
+                font-size: 12px;
             }
 
             .filters {
@@ -223,8 +336,43 @@
                 padding: 10px 5px;
                 font-size: 12px;
             }
+
+            .clear-section {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .clear-section button,
+            .clear-section .nav-btn {
+                width: 100%;
+            }
+
+            .upload-section {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .upload-section input[type="file"] {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .stat-box p {
+                font-size: 11px;
+            }
+
+            .filter-btn {
+                font-size: 11px;
+                padding-inline: 3px;
+            }
+
+            .actions {
+                gap: 6px;
+            }
         }
     </style>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 
 <body>
@@ -285,18 +433,28 @@
         <!-- Task List -->
         <ul class="task-list" id="taskList"></ul>
 
+        <div class="upload-section">
+            <label for="excelUpload">
+                Upload an Excel file. Tasks should be in the first column;
+                an optional first row may contain a "Task" header.
+            </label>
+            <input type="file"
+                   id="excelUpload"
+                   accept=".xlsx,.xls"
+                   onchange="handleExcelUpload(event)">
+        </div>
+
         <div class="clear-section">
             <button class="clear-btn" onclick="clearCompleted()">
                 Clear Completed
             </button>
-            <button>
-            <a href="index.html" style="text-decoration: none; color: inherit;">Back to Home</a>
+            <button class="clear-btn" onclick="clearCompleted()">
+                Delete Completed
             </button>
-            <button>
-            <a href="hostel_management.html" style="text-decoration: none; color: inherit;">Back to Hostel Management</a>
-            </button>
-            <div>
-                <h1>Note:</h1>
+            <a class="nav-btn" href="index.html">Back to Home</a>
+            <a class="nav-btn" href="hostel_management.html">Back to Hostel Management</a>
+            <div class="note">
+                <h2>Note:</h2>
                 <p>Make sure to complete your tasks on time!</p>
             </div>
         </div>
@@ -310,6 +468,16 @@
         ) || [];
 
         let currentFilter = "all";
+
+        function generateTaskId() {
+            let id = Date.now();
+
+            while (tasks.some(task => task.id === id)) {
+                id += 1;
+            }
+
+            return id;
+        }
 
         // Save tasks in Local Storage
         function saveTasks() {
@@ -332,7 +500,7 @@
             }
 
             const task = {
-                id: Date.now(),
+                id: generateTaskId(),
                 text: taskName,
                 completed: false
             };
@@ -344,6 +512,72 @@
             saveTasks();
 
             displayTasks();
+        }
+
+        async function handleExcelUpload(event) {
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            if (typeof XLSX === "undefined") {
+                alert("Excel support could not be loaded. Please check your internet connection and try again.");
+                event.target.value = "";
+                return;
+            }
+
+            try {
+                const buffer = await file.arrayBuffer();
+                const workbook = XLSX.read(buffer, { type: "array" });
+                const firstSheetName = workbook.SheetNames[0];
+
+                if (!firstSheetName) {
+                    throw new Error("The workbook does not contain a worksheet.");
+                }
+
+                const rows = XLSX.utils.sheet_to_json(
+                    workbook.Sheets[firstSheetName],
+                    { header: 1, defval: "" }
+                );
+
+                if (rows.length === 0) {
+                    throw new Error("The worksheet is empty.");
+                }
+
+                const firstRowHeader = String(rows[0][0] || "")
+                    .trim()
+                    .toLowerCase();
+                const startRow = ["task", "tasks", "task name", "taskname"]
+                    .includes(firstRowHeader) ? 1 : 0;
+
+                const importedTasks = [];
+
+                rows
+                    .slice(startRow)
+                    .map(row => String(row[0] || "").trim())
+                    .filter(text => text !== "")
+                    .forEach(text => {
+                        const task = {
+                            id: generateTaskId(),
+                            text,
+                            completed: false
+                        };
+
+                        tasks.push(task);
+                        importedTasks.push(task);
+                    });
+
+                if (importedTasks.length === 0) {
+                    throw new Error("No tasks were found in the first column.");
+                }
+
+                saveTasks();
+                displayTasks();
+                alert(`${importedTasks.length} task${importedTasks.length === 1 ? "" : "s"} added.`);
+            } catch (error) {
+                alert(`Could not import Excel tasks: ${error.message}`);
+            } finally {
+                event.target.value = "";
+            }
         }
 
         // Display Tasks
