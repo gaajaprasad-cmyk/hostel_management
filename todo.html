@@ -469,6 +469,16 @@
 
         let currentFilter = "all";
 
+        function generateTaskId() {
+            let id = Date.now();
+
+            while (tasks.some(task => task.id === id)) {
+                id += 1;
+            }
+
+            return id;
+        }
+
         // Save tasks in Local Storage
         function saveTasks() {
             localStorage.setItem(
@@ -490,7 +500,7 @@
             }
 
             const task = {
-                id: Date.now(),
+                id: generateTaskId(),
                 text: taskName,
                 completed: false
             };
@@ -539,21 +549,27 @@
                 const startRow = ["task", "tasks", "task name", "taskname"]
                     .includes(firstRowHeader) ? 1 : 0;
 
-                const importedTasks = rows
+                const importedTasks = [];
+
+                rows
                     .slice(startRow)
-                    .map((row, index) => String(row[0] || "").trim())
+                    .map(row => String(row[0] || "").trim())
                     .filter(text => text !== "")
-                    .map((text, index) => ({
-                        id: Date.now() + index,
-                        text,
-                        completed: false
-                    }));
+                    .forEach(text => {
+                        const task = {
+                            id: generateTaskId(),
+                            text,
+                            completed: false
+                        };
+
+                        tasks.push(task);
+                        importedTasks.push(task);
+                    });
 
                 if (importedTasks.length === 0) {
                     throw new Error("No tasks were found in the first column.");
                 }
 
-                tasks.push(...importedTasks);
                 saveTasks();
                 displayTasks();
                 alert(`${importedTasks.length} task${importedTasks.length === 1 ? "" : "s"} added.`);
